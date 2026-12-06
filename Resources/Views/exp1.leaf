@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Experimento 1 · Aritmética en ℤₙ</title>
+  <!-- Tailwind CSS v4 via CDN (fine for development and experiments) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-slate-100 to-indigo-100 flex items-center justify-center p-6">
+  <main class="w-full max-w-lg bg-white rounded-2xl shadow-xl p-8 space-y-6">
+    <header class="space-y-1">
+      <p class="text-sm font-semibold uppercase tracking-wide text-indigo-500">Experimento 1</p>
+      <h1 class="text-3xl font-bold text-slate-800">Aritmética en ℤ<sub>n</sub></h1>
+      <p class="text-slate-500">Introduce el módulo <span class="font-mono">n</span> y dos enteros <span class="font-mono">a</span> y <span class="font-mono">b</span>.</p>
+    </header>
+
+    <!-- autocomplete="off" stops the browser from restoring old values on reload -->
+    <form method="post" action="/exp1" autocomplete="off" class="space-y-4">
+      <div class="grid grid-cols-3 gap-4">
+        <label class="block">
+          <span class="text-sm font-medium text-slate-700">n</span>
+          <input type="number" name="n" value="#(n)" min="1" required
+                 class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-mono focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 focus:outline-none">
+        </label>
+        <label class="block">
+          <span class="text-sm font-medium text-slate-700">a</span>
+          <input type="number" name="a" value="#(a)" required
+                 class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-mono focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 focus:outline-none">
+        </label>
+        <label class="block">
+          <span class="text-sm font-medium text-slate-700">b</span>
+          <input type="number" name="b" value="#(b)" required
+                 class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 font-mono focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 focus:outline-none">
+        </label>
+      </div>
+
+      <div class="flex gap-3">
+        <button type="submit"
+                class="flex-1 rounded-lg bg-indigo-600 px-4 py-2.5 font-semibold text-white shadow hover:bg-indigo-700 active:bg-indigo-800 transition">
+          Calcular a + b y a · b
+        </button>
+        <!-- A link to GET /exp1 clears both the fields and the results.
+             (A type="reset" button would restore the submitted values instead.) -->
+        <a href="/exp1"
+           class="rounded-lg border border-slate-300 bg-white px-4 py-2.5 font-semibold text-slate-700 shadow-sm hover:bg-slate-50 active:bg-slate-100 transition">
+          Limpiar
+        </a>
+      </div>
+    </form>
+
+    #if(error):
+      <div class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-red-700">
+        #(error)
+      </div>
+    #endif
+
+    #if(result):
+      <section class="space-y-3">
+        <h2 class="text-lg font-semibold text-slate-700">
+          Resultados en <span class="font-mono">#(result.ring)</span>
+        </h2>
+        <p class="text-sm text-slate-500">
+          Reducidos módulo #(result.n): a ≡ <span class="font-mono">#(result.a)</span>, b ≡ <span class="font-mono">#(result.b)</span>
+        </p>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-center">
+            <p class="text-sm text-emerald-700">a + b</p>
+            <p class="text-3xl font-bold font-mono text-emerald-800">#(result.sum)</p>
+          </div>
+          <div class="rounded-xl bg-sky-50 border border-sky-200 p-4 text-center">
+            <p class="text-sm text-sky-700">a · b</p>
+            <p class="text-3xl font-bold font-mono text-sky-800">#(result.product)</p>
+          </div>
+        </div>
+      </section>
+    #endif
+  </main>
+
+  <script>
+    // After a POST, turn the current history entry into GET /exp1,
+    // so reloading the page shows an empty form instead of resending the data.
+    if (window.history.replaceState) {
+      window.history.replaceState(null, "", "/exp1");
+    }
+  </script>
+</body>
+</html>
