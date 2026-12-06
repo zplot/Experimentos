@@ -27,8 +27,9 @@ RUN mkdir /staging
 
 # Build the application, with optimizations, with static linking, and using jemalloc
 # N.B.: The static version of jemalloc is incompatible with the static Swift runtime.
-RUN --mount=type=cache,target=/build/.build \
-    swift build -c release \
+# No BuildKit cache mount here: Railway requires cache mount ids of the form
+# "s/<service-id>-...", and an unprefixed one makes the build fail.
+RUN swift build -c release \
         --product Experimentos \
         --static-swift-stdlib \
         -Xlinker -ljemalloc && \
